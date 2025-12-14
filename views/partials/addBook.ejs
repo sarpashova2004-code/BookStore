@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head.ejs') %>
+    <title>Book Store</title>
+</head>
+<body>
+
+    <%- include('./partials/Navbar') %>
+
+    <div class="container mt-4 w-50">
+        <%- if (locals.error) { %>  <div class="alert alert-danger"> 
+        <%= error %> </div>
+        <%} %>
+        <form action="book" method="POST" enctype="multipart/form-data">
+            <%- include('./partials/forminput') %>
+
+            <div class="d=flex justify-content-center">
+              <button type="submit" class="btn btn-success">Add </button>  
+            </div>
+        </form>
+    </div>
+
+    <%- include('./partials/script.ejs') %>
+
+</body>
+</html>
